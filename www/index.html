@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="msapplication-tap-highlight" content="no">
+<title>Biodata Siswa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="brand">SisBiodata <em>v1.0</em></div>
+  <div class="page-title" id="top-title">Form Biodata</div>
+</div>
+
+<!-- SCROLL AREA -->
+<div class="scroll-area" id="scroll-area">
+
+  <!-- PAGE FORM -->
+  <div class="page active" id="page-form">
+    <div class="sec-head">
+      <h1 id="form-title">Tambah Biodata</h1>
+      <p id="form-subtitle">Isi data siswa dengan benar.</p>
+      <div class="accent-bar"></div>
+    </div>
+    <div class="form-body">
+      <input type="hidden" id="edit-id">
+
+      <div class="form-group">
+        <label>Nama Lengkap <span class="req">*</span></label>
+        <input type="text" id="inp-nama" placeholder="Nama lengkap siswa" autocomplete="off">
+        <div class="err-msg" id="err-nama">Tidak valid – nama harus diisi.</div>
+      </div>
+
+      <div class="form-group">
+        <label>NIS <span class="req">*</span></label>
+        <input type="tel" id="inp-nis" placeholder="Min. 9 digit angka" maxlength="20" autocomplete="off">
+        <div class="err-msg" id="err-nis">Tidak valid – NIS hanya angka, min 9 digit.</div>
+      </div>
+
+      <div class="form-group">
+        <label>No. HP <span class="req">*</span></label>
+        <div class="prefix-wrap">
+          <span class="pfx">+</span>
+          <input type="tel" id="inp-hp" placeholder="628xxxxxxxxxx" maxlength="15" autocomplete="off">
+        </div>
+        <div class="err-msg" id="err-hp">Tidak valid – No HP hanya angka, maks 15 digit.</div>
+      </div>
+
+      <div class="form-group">
+        <label>Kelas <span class="req">*</span></label>
+        <select id="inp-kelas">
+          <option value="">-- Pilih Kelas --</option>
+          <option>X-PPLG-A</option><option>X-PPLG-B</option><option>X-PPLG-C</option>
+          <option>XI-PPLG-A</option><option>XI-PPLG-B</option><option>XI-PPLG-C</option>
+          <option>XII-PPLG-A</option><option>XII-PPLG-B</option><option>XII-PPLG-C</option>
+        </select>
+        <div class="err-msg" id="err-kelas">Tidak valid – pilih kelas.</div>
+      </div>
+
+      <div class="form-group">
+        <label>Alamat <span class="req">*</span></label>
+        <textarea id="inp-alamat" placeholder="Alamat lengkap tempat tinggal"></textarea>
+        <div class="err-msg" id="err-alamat">Tidak valid – alamat harus diisi.</div>
+      </div>
+
+      <button class="btn-submit" id="btn-submit" onclick="submitForm()">＋ Simpan Biodata</button>
+      <button class="btn-cancel" id="btn-cancel" style="display:none" onclick="cancelEdit()">✕ Batal Edit</button>
+    </div>
+  </div>
+
+  <!-- PAGE LIST -->
+  <div class="page" id="page-list">
+    <div class="sec-head">
+      <h1>Daftar Siswa</h1>
+      <div class="accent-bar"></div>
+      <div class="count-pill" id="count-badge">0 siswa</div>
+    </div>
+    <div class="search-wrap">
+      <input type="search" id="search-input" placeholder="Cari nama, NIS, kelas..." oninput="renderCards()">
+    </div>
+    <div class="cards-list" id="cards-area"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bnav-btn active" id="bnav-form" onclick="showPage('form')">
+    <div class="icon-wrap"><span class="icon">📝</span></div>
+    <span>Tambah</span>
+  </button>
+  <button class="bnav-btn" id="bnav-list" onclick="showPage('list')">
+    <div class="icon-wrap"><span class="icon">📋</span></div>
+    <span>Daftar</span>
+  </button>
+</div>
+
+<!-- MODAL HAPUS -->
+<div class="modal-ov" id="modal-del" onclick="handleOverlayClick(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2>Hapus Data?</h2>
+    <p>Data <strong id="modal-name"></strong> akan dihapus permanen.</p>
+    <div class="modal-btns">
+      <button class="mbtn mbtn-del" onclick="confirmDelete()">🗑️ Ya, Hapus</button>
+      <button class="mbtn mbtn-cancel" onclick="closeModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/index.js"></script>
+</body>
+</html>
